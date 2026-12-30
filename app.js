@@ -157,7 +157,7 @@
     else if (o && q !== null && (k + 300 * q) / (n + 300) * o > 1 && g[0] > 1 / o) { bas = 'Geçmişte yüksek çıkmış, ama kâr kanıtı değil'; y.push('Denemelerimizde bu işaret kazandırmadı.'); }
     if (o && q !== null) {
       kayip = Math.round(100 * (1 - q * o));
-      y.push(q * o <= 1 && kayip < 1 ? 'Bu oranda 100 TL’de beklenen kayıp 1 TL’den az.' : kayip > 0 ? 'Bu oranda 100 TL’de beklenen kayıp yaklaşık ' + kayip + ' TL.' : 'Bu oran bet365’e göre fazla yüksek. Skoru ve oranı kontrol et, biri gecikmiş olabilir.');
+      y.push(q * o >= 1 ? 'Buna güvenme, oranlardan biri eski olabilir. İkisini yeniden oku.' : 'Bu oranda 100 TL’de beklenen kayıp ' + (kayip < 4 ? 'birkaç' : 'yaklaşık ' + kayip) + ' TL.');
     } else if (!o) y.push('Oynayacağın oranı yazarsan beklenen kaybı da gösterir.');
     else y.push('Beklenen kaybı görmek için yukarıya bet365’in üç oranını da yaz.');
     if (o >= 10) y.push('Dikkat: 10–30 arası oranlar denediğimiz maçlarda 100 TL’de yaklaşık 40 TL kaybettirdi.');
@@ -165,7 +165,7 @@
     return bas + '<span>' + y.join('<br>') + '</span>';
   }
   function kiyas(q, R, s, IDD) {
-    var adil = q.o[0] && q.o[1] && q.o[2] ? M.sans(q.o)[s] : null;
+    var adil = q.o[0] && q.o[1] && q.o[2] ? window.Hesap.sans([q.o[0] / 100, q.o[1] / 100, q.o[2] / 100])[s] : null;
     el('kiyas').innerHTML = '<div class="sat"><span>Benzer maçlarda ' + SONUC[s] + '</span><b>' + tam(R.s[s] / R.n) + '</b></div><div class="sat"><span>bet365’e göre şansı</span><b id="adil">' + (adil === null ? '3 oranı yaz' : tam(adil)) + '</b></div><div class="sat"><label for="idd" style="margin:0;font-size:17px;font-weight:400">İddaa’daki ' + SONUC[s] + ' oranı</label><input id="idd" type="text" inputmode="decimal" autocomplete="off" placeholder="yaz"></div><div class="sat"><span>Zarar etmemek için gereken</span><b id="ger">–</b></div><div class="karar" id="karar"></div>';
     function yaz() { var v = sayi('idd'), ok = v > 1 && v <= 100; IDD[s] = el('idd').value; el('ger').innerHTML = ok ? tam(1 / v) : '–'; el('karar').innerHTML = karar(R.s[s], R.n, adil, ok ? v : 0); }
     el('idd').value = IDD[s]; el('idd').oninput = yaz; yaz();
@@ -212,18 +212,21 @@
   }
 
   /* Sayfa kendiliğinden "uydurma" der; yalnız veri dosyası açıkça gerçek diyorsa yazılar değişir */
+  var SERIT = 'GERÇEK MAÇ KAYITLARI – geçmişi gösterir, tahmin değildir';
   function gercek() {
+    el('serit').innerHTML = SERIT;
     el('kay-s').className = 'sira';
-    el('serit').innerHTML = 'GERÇEK MAÇ KAYITLARI – geçmişi gösterir, tahmin değildir';
     el('uyari2').innerHTML = 'Bu sayfa geçmiş maçları sayar. Benzer maçların sonucu, gelecek bir maçın sonucunu garanti etmez; bahis önerisi değildir.';
     el('kaynak').innerHTML = 'Veri: ' + kac(B.kaynak) + ', ' + kac(B.ilk.split('-').reverse().join('.')) + ' – ' + kac(B.sonGun.split('-').reverse().join('.')) + '. Oranlar kaynaktaki bahis şirketine aittir, iddaa oranları farklı olabilir.';
   }
 
   /* --- Ekranlar --- */
   function yon(hedef) {
-    var y = typeof hedef === 'string' ? hedef : location.hash.replace('#', ''), m = /^mac-(\d+)$/.exec(y), e = m ? 'mac' : (y === 'mac' || y === 'testler') ? y : 'ara', L = ['ara', 'mac', 'testler'], i;
-    for (i = 0; i < 3; i++) { el(L[i]).className = L[i] === e ? '' : 'gizli'; el('n-' + L[i]).className = L[i] === e ? 'sec' : ''; }
+    var y = typeof hedef === 'string' ? hedef : location.hash.replace('#', ''), m = /^mac-(\d+)$/.exec(y), e = m ? 'mac' : (y === 'mac' || y === 'testler' || y === 'asistan') ? y : 'ara', L = ['ara', 'asistan', 'mac', 'testler'], i;
+    if (B && B.uydurma === false) el('serit').innerHTML = e === 'asistan' ? 'DENEME – tahmini hesap, bahis önerisi değildir' : SERIT;
+    for (i = 0; i < 4; i++) { el(L[i]).className = L[i] === e ? '' : 'gizli'; el('n-' + L[i]).className = L[i] === e ? 'sec' : ''; }
     if (m) { mac(+m[1]); window.scrollTo(0, 0); }
+    if (e === 'asistan') window.Asistan.ac();
     if (e === 'testler' && !el('testic').innerHTML) testler();
   }
   // Adres çubuğu olmayan görüntüleyicide de çalışsın diye hash değişmezse ekranı doğrudan aç
@@ -240,6 +243,11 @@
   el('form').addEventListener('change', sakla);
   el('ekle').addEventListener('click', function () { if (anSayi < EN) { anSayi++; yeniAn(); } anlar(); sakla(); el('o1_' + anSayi).focus(); });
   el('cikar').addEventListener('click', function () { if (anSayi > 1) anSayi--; anlar(); sakla(); });
+  window.OranAra = function (q) {          // asistandaki anı arama ekranına taşır
+    anSayi = 1; el('dk').value = q.dk; el('h').value = q.h; el('a').value = q.a; el('tol').value = '0'; el('rh').value = el('ra').value = '-1';
+    for (var i = 0; i < 3; i++) el(['o1', 'ox', 'o2'][i]).value = vir(q.o[i], 2);
+    anlar(); kaydir = true; ac('ara'); ara();
+  };
   anlar(); baglan();
   el('ac').addEventListener('click', function () { macGit(sayi('no')); });
   el('rast').addEventListener('click', function () { if (B) macGit(1 + Math.floor(Math.random() * B.n)); });

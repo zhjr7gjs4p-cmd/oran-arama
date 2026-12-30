@@ -63,6 +63,9 @@ input.yanlis{border-color:#b3140e;background:#fff0ee}.soru{background:#fff3b8;bo
 .sat{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;border-bottom:1px solid #cfe0d5;padding:7px 0}.sat b{font-size:20px;white-space:nowrap;margin-left:8px}.sat input{width:92px;height:44px;-webkit-flex:none;flex:none}
 .karar{background:#10241a;color:#fff;border-radius:8px;padding:10px 12px;margin-top:10px;font-weight:800;font-size:18px;line-height:1.3}.karar span{display:block;font-weight:400;font-size:14px}
 .sat small{display:block;font-size:13px;color:#3c5447;line-height:1.3}#goller{margin-top:8px}#goller .sat:last-child{border-bottom:0}
+.mden{background:#ffd60a;color:#10241a;font-size:12px;border-radius:4px;padding:2px 6px;vertical-align:middle}.mtab{background:#0b5a37;color:#fff;text-align:center;padding:8px 0 12px;position:-webkit-sticky;position:sticky;top:30px;z-index:5;border-top:1px solid #2f7a57}.mtab b{display:block;font-size:42px;line-height:1.05;white-space:nowrap}.mtab button{border:2px solid #fff;background:#fff;color:#0b5a37;min-height:46px;font-size:16px;padding:6px}.mtab .mdar{-webkit-flex:0 0 66px;flex:0 0 66px}.mtab .mdar button{background:#0b5a37;color:#fff;font-size:24px}
+#asistan h2{font-size:18px;margin:16px 0 6px}.mbar{display:-webkit-flex;display:flex;height:42px;border-radius:8px;overflow:hidden;font-weight:800;color:#fff;text-align:center;line-height:42px}.mbar div{min-width:0;overflow:hidden}.b0{background:#0b5a37}.b1{background:#d9e2dc;color:#10241a}.b2{background:#1d5fc4}.met{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:14px;margin:3px 0 6px}
+.mk{background:#e4f1e8;border-radius:8px;padding:8px 2px;font-size:14px}.mk b{display:block;font-size:24px;line-height:1.2}.mdur{border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:15px;background:#e4f1e8}.mdur.esk{background:#fff3b8}.mdur b{display:block}.mdur button{margin-top:8px;min-height:44px;font-size:16px}.mac.ikinci{margin-top:10px;text-align:left;font-size:16px}
 </style></head><body>
 <div class="uyari" id="serit" role="note">KİLİTLİ</div>
 <div id="kilit" class="gizli"><div class="ic"><h1 style="margin-top:32px">Oran arama</h1><p>Açmak için şifreni yaz.</p>
@@ -71,7 +74,7 @@ input.yanlis{border-color:#b3140e;background:#fff0ee}.soru{background:#fff3b8;bo
 <button type="submit" id="sifre-d">Aç</button><p class="hata" id="sifre-h" role="alert" style="margin-top:12px"></p></form></div></div>
 <div id="icerik" class="gizli"><header class="ust"><div class="ic"><h1>Oran arama</h1>
 <p id="ozet">Yükleniyor…</p>
-<nav><a href="#ara" id="n-ara">Ara</a><a href="#mac" id="n-mac">Maçlar</a><a href="#testler" id="n-testler">Testler</a></nav></div></header>
+<nav><a href="#ara" id="n-ara">Ara</a><a href="#asistan" id="n-asistan">Asistan</a><a href="#mac" id="n-mac">Maçlar</a><a href="#testler" id="n-testler">Testler</a></nav></div></header>
 
 <main id="ara">
 <form class="form" id="form" novalidate><div class="ic">
@@ -89,6 +92,24 @@ input.yanlis{border-color:#b3140e;background:#fff0ee}.soru{background:#fff3b8;bo
 <div class="ic" id="sonuc" aria-live="polite"></div>
 </main>
 
+<main id="asistan" class="gizli">
+<div id="m-giris"><form class="form" id="m-form" novalidate><div class="ic"><p class="anb">Maç asistanı <span class="mden">DENEME</span></p>
+<div class="sira"><div><label for="m-dk">Dakika</label><input id="m-dk" type="text" inputmode="numeric" value="" autocomplete="off"></div><div><label for="m-h">Ev gol</label><input id="m-h" type="text" inputmode="numeric" value="0" autocomplete="off"></div><div><label for="m-a">Dep. gol</label><input id="m-a" type="text" inputmode="numeric" value="0" autocomplete="off"></div></div>
+<div class="sira"><div><label for="m-o1">MS1 oranı</label><input id="m-o1" type="text" inputmode="decimal" value="" autocomplete="off"></div><div><label for="m-ox">X oranı</label><input id="m-ox" type="text" inputmode="decimal" value="" autocomplete="off"></div><div><label for="m-o2">MS2 oranı</label><input id="m-o2" type="text" inputmode="decimal" value="" autocomplete="off"></div></div>
+<div id="m-au" style="display:none"><div class="sira"><div><label for="m-cz">Gol çizgisi</label><input id="m-cz" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="2,5"></div><div><label for="m-ou">Üst oranı</label><input id="m-ou" type="text" inputmode="decimal" value="" autocomplete="off"></div><div><label for="m-oa">Alt oranı</label><input id="m-oa" type="text" inputmode="decimal" value="" autocomplete="off"></div></div></div>
+<div id="m-uyar" role="alert"></div><button type="submit" id="m-basla">Maçı izlemeye başla</button>
+<div class="alt"><button type="button" class="ikinci" id="m-auac">Alt/üst oranı da var (istersen)</button></div><div class="alt"><button type="button" class="ikinci" id="m-vaz" style="display:none">Vazgeç</button></div></div></form>
+<div class="ic"><p class="not" style="margin-top:12px">bet365 oranlarını yaz. Sonra dakika kendisi ilerler, sen yalnız golleri işaretlersin. Alt/üst oranı yazarsan gol yüzdeleri daha isabetli olur.</p></div></div>
+<div id="m-canli" style="display:none"><div class="mtab" id="m-tablo"><div class="ic"><div class="sira" style="margin-bottom:8px;-webkit-align-items:center;align-items:center"><div class="mdar"><button type="button" id="m-eksi" aria-label="Dakikayı azalt">−</button></div><div><span id="m-sdk"></span><b id="m-skor"></b></div><div class="mdar"><button type="button" id="m-arti" aria-label="Dakikayı artır">+</button></div></div>
+<div class="sira" style="margin-bottom:0"><div><button type="button" id="m-gh">Ev gol attı</button></div><div><button type="button" id="m-ga">Dep. gol attı</button></div></div></div></div>
+<div class="ic"><p style="margin:12px 0 0"><button type="button" id="m-yari" style="display:none">2. yarı başladı</button></p><div id="m-cevap"></div>
+<button type="button" class="ikinci mac" id="m-k-fiyat">İddaa oranı pahalı mı? ▾</button><div id="m-fiyat" style="display:none"><div id="m-fust"></div><div id="m-fhes"><div class="sira" id="m-sec" style="margin-top:10px"><div><button type="button" data-n="0">MS1</button></div><div><button type="button" data-n="1">X</button></div><div><button type="button" data-n="2">MS2</button></div></div><label for="m-idd">İddaa’daki oranı</label><input id="m-idd" type="text" inputmode="decimal" autocomplete="off" placeholder="yaz"><div id="m-fson" style="margin-top:10px"></div></div></div>
+<button type="button" class="ikinci mac" id="m-k-islem">Kırmızı kart, geri al, yeni maç ▾</button><div id="m-islem" style="display:none"><div class="sira" style="margin-top:10px"><div><button type="button" class="ikinci" id="m-kh">Ev kırmızı</button></div><div><button type="button" class="ikinci" id="m-ka">Dep. kırmızı</button></div></div><div class="sira"><div><button type="button" class="ikinci" id="m-geri">Son işareti geri al</button></div><div><button type="button" class="ikinci" id="m-taze">Oranı yenile</button></div></div><button type="button" id="m-bitir">Yeni maç</button></div>
+<button type="button" class="ikinci mac" id="m-k-gidis">Maçın gidişi ▾</button><div id="m-gidis" style="display:none"></div>
+<button type="button" class="ikinci mac" id="m-ornek">Benzer geçmiş maçları göster</button>
+<p class="not" style="margin-top:14px">Bahis önerisi değildir. Bu hesapla kazandıran bir yöntem bulamadık. Hesap 13 Ocak’ta yeni maçlarla sınanacak.</p></div></div>
+</main>
+
 <main id="mac" class="gizli"><div class="ic"><h2>Bir maçı dakika dakika izle</h2>
 <div class="sira"><div><label for="no">Maç numarası</label><input id="no" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
 <div style="-webkit-align-self:flex-end;align-self:flex-end"><button type="button" id="ac">Göster</button></div></div>
@@ -98,5 +119,5 @@ input.yanlis{border-color:#b3140e;background:#fff0ee}.soru{background:#fff3b8;bo
 <main id="testler" class="gizli"><div class="ic" id="testic"></div></main>
 
 <footer><div class="ic"><p id="uyari2"></p><p id="kaynak" style="margin:0"></p><p style="margin:12px 0 0"><button type="button" class="ikinci" id="kilitle">Bu telefonda kilitle</button></p></div></footer></div>
-<script>window.KILIT_AYAR={tuz:'uqNXVR38oK8JeGMuK6+uIg==',tur:600000,surum:'1143af87'}</script><script src="kilit.js?1143af87"></script><script src="motor.js?1143af87"></script><script src="app.js?1143af87"></script>
+<script>window.KILIT_AYAR={tuz:'uqNXVR38oK8JeGMuK6+uIg==',tur:600000,surum:'22a5a471'}</script><script src="kilit.js?22a5a471"></script><script src="motor.js?22a5a471"></script><script src="hesap.js?22a5a471"></script><script src="asistan.js?22a5a471"></script><script src="app.js?22a5a471"></script>
 </body></html>
