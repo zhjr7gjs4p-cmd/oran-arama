@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oran arama</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#10241a;font:17px/1.5 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light}
+.uyari{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:#ffd60a;color:#10241a;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;line-height:1.3}
+.ust{background:#0b5a37;color:#fff;padding:20px 0 0}
+.ic{max-width:760px;margin:0 auto;padding:0 16px}
+h1{font-size:30px;line-height:1.08;margin:0 0 6px;font-weight:800;letter-spacing:-.4px}
+h2{font-size:22px;line-height:1.2;margin:26px 0 10px}
+p{margin:0 0 12px}
+.ust p{color:#d5eadd;margin:0 0 16px}
+nav{display:-webkit-flex;display:flex;margin:0 -16px}
+nav a{-webkit-flex:1;flex:1;text-align:center;color:#fff;text-decoration:none;padding:12px 4px;font-weight:600;border-bottom:5px solid transparent;min-height:44px}
+nav a.sec{border-color:#ffd60a}
+.form{background:#e4f1e8;padding:18px 0 20px}
+.sira{display:-webkit-flex;display:flex;margin:0 -5px 12px}
+.sira>div{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;padding:0 5px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select{-webkit-appearance:none;appearance:none;width:100%;height:48px;border:2px solid #0b5a37;border-radius:8px;background:#fff;color:#10241a;font:600 18px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:0 10px;margin:0}
+select{font-size:16px;padding-right:4px}
+input:focus,select:focus,button:focus,a:focus{outline:3px solid #ffb000;outline-offset:1px}
+button{-webkit-appearance:none;appearance:none;border:0;border-radius:8px;background:#0b5a37;color:#fff;font:700 18px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;min-height:50px;width:100%;padding:10px 14px;cursor:pointer}
+button.ikinci{background:#fff;color:#0b5a37;border:2px solid #0b5a37}
+button[disabled]{opacity:.55}
+.not{font-size:15px;color:#3c5447}
+.hata{color:#b3140e;font-weight:600}
+.buyuk{font-size:52px;line-height:1;font-weight:800;letter-spacing:-1.5px}
+.cub{margin:0 0 16px}
+.cub .y{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline}
+.cub b{font-size:22px}
+.yol{position:relative;height:22px;background:#e4f1e8;border-radius:4px;margin:4px 0 3px}
+.dol{position:absolute;left:0;top:0;bottom:0;background:#0b5a37;border-radius:4px 0 0 4px}
+.dol.u{background:#1d5fc4}
+.ara{position:absolute;top:8px;height:6px;background:#ffd60a;border:1px solid #10241a}
+.zayif{background:#fff3b8;padding:10px 12px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;border-bottom:2px solid #0b5a37;padding:6px 3px}
+td{border-bottom:1px solid #cfe0d5;padding:9px 3px;vertical-align:top}
+.sag{text-align:right;white-space:nowrap}
+tr.gol td{background:#dcefe2;font-weight:700}tr.kir td{background:#fde0dd;font-weight:700}
+td a,p a{color:#0b5a37;font-weight:600}
+td a{display:block;padding:4px 0}
+.skor{background:#10241a;color:#fff;border-radius:10px;padding:16px;text-align:center;margin:18px 0}
+.skor div{font-size:44px;font-weight:800;line-height:1.15}
+.gec{color:#0b5a37;font-weight:700}.kal{color:#b3140e;font-weight:700}.bil{color:#5a4a00;font-weight:700}
+footer{background:#10241a;color:#d5eadd;margin-top:32px;padding:18px 0 28px;font-size:15px}
+.gizli{display:none}
+</style></head><body>
+<div class="uyari" id="serit" role="note">KİLİTLİ</div>
+<div id="kilit" class="gizli"><div class="ic"><h1 style="margin-top:32px">Oran arama</h1><p>Açmak için şifreni yaz.</p>
+<form id="kilit-f"><label for="sifre">Şifre</label><input id="sifre" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+<p style="margin:12px 0"><label style="font-size:16px"><input id="hatirla" type="checkbox" checked style="-webkit-appearance:checkbox;appearance:auto;width:22px;height:22px;vertical-align:middle;margin-right:8px">Bu telefonda hatırla</label></p>
+<button type="submit" id="sifre-d">Aç</button><p class="hata" id="sifre-h" role="alert" style="margin-top:12px"></p></form></div></div>
+<div id="icerik" class="gizli"><header class="ust"><div class="ic"><h1>Oran arama</h1>
+<p id="ozet">Yükleniyor…</p>
+<nav><a href="#ara" id="n-ara">Ara</a><a href="#mac" id="n-mac">Maçlar</a><a href="#testler" id="n-testler">Testler</a></nav></div></header>
+
+<main id="ara">
+<form class="form" id="form" novalidate><div class="ic">
+<div class="sira"><div><label for="dk">Dakika</label><input id="dk" type="text" inputmode="numeric" value="60" autocomplete="off"></div>
+<div><label for="h">Ev gol</label><input id="h" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
+<div><label for="a">Dep. gol</label><input id="a" type="text" inputmode="numeric" value="0" autocomplete="off"></div></div>
+<div class="sira"><div><label for="o1">MS1 oranı</label><input id="o1" type="text" inputmode="decimal" value="1,35" autocomplete="off"></div>
+<div><label for="ox">X oranı</label><input id="ox" type="text" inputmode="decimal" value="" placeholder="boş" autocomplete="off"></div>
+<div><label for="o2">MS2 oranı</label><input id="o2" type="text" inputmode="decimal" value="" placeholder="boş" autocomplete="off"></div></div>
+<div class="sira"><div><label for="tol">Tolerans (±)</label><input id="tol" type="text" inputmode="decimal" value="5" autocomplete="off"></div>
+<div><label for="tur">Tolerans türü</label><select id="tur"><option value="y">Yüzde (%)</option><option value="s">Oran puanı</option></select></div></div>
+<div class="sira"><div><label for="rh">Ev kırmızı kart</label><select id="rh"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div>
+<div><label for="ra">Dep. kırmızı kart</label><select id="ra"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div></div>
+<div class="sira gizli" id="kay-s"><div><label for="kay">Dakikayı nereden okuyorsun?</label><select id="kay"><option value="a">AiScore oran geçmişi</option><option value="n">Normal maç dakikası</option></select></div></div>
+<button type="submit" id="git">Eşleşen maçları bul</button>
+<p class="not" style="margin:10px 0 0">Boş bıraktığın oran aramaya katılmaz. ±%5 demek, 2,00 oran için 1,90–2,10 arası demektir.</p>
+</div></form>
+<div class="ic" id="sonuc" aria-live="polite"></div>
+</main>
+
+<main id="mac" class="gizli"><div class="ic"><h2>Bir maçı dakika dakika izle</h2>
+<div class="sira"><div><label for="no">Maç numarası</label><input id="no" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
+<div style="-webkit-align-self:flex-end;align-self:flex-end"><button type="button" id="ac">Göster</button></div></div>
+<button type="button" class="ikinci" id="rast">Rastgele maç</button>
+<div id="macic"></div></div></main>
+
+<main id="testler" class="gizli"><div class="ic" id="testic"></div></main>
+
+<footer><div class="ic"><p id="uyari2"></p><p id="kaynak" style="margin:0"></p><p style="margin:12px 0 0"><button type="button" class="ikinci" id="kilitle">Bu telefonda kilitle</button></p></div></footer></div>
+<script>window.KILIT_AYAR={tuz:'uqNXVR38oK8JeGMuK6+uIg==',tur:600000,surum:'fce3be09'}</script><script src="kilit.js?fce3be09"></script><script src="motor.js?fce3be09"></script><script src="app.js?fce3be09"></script>
+</body></html>
