@@ -23,7 +23,7 @@
   function parca(yol, ok, hata) { if (onbellek[yol]) return ok(onbellek[yol]); al(yol, function (t) { var u; try { u = M.coz(t); } catch (e) { return hata(); } onbellek[yol] = u; ok(u); }, hata); }
 
   /* --- Arama --- */
-  var ADIMLAR = [5, 10, 15, 20], YETER = 30, AZ = 10, tamam = {}, son = null;
+  var ADIMLAR = [5, 10, 15, 20], YETER = 30, AZ = 10, EN = 4, tamam = {}, son = null;
   function yanlis(alan, yazi) { return { alan: alan, yazi: yazi }; }
   function an(ek) {
     var q = { dk: sayi('dk' + ek), h: sayi('h' + ek), a: sayi('a' + ek), o: [0, 0, 0], yuzde: true, rh: +el('rh').value, ra: +el('ra').value }, i, v, AD = ['o1', 'ox', 'o2'], t = 0, dolu = 0;
@@ -67,8 +67,8 @@
     var r = u.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 40) window.scrollTo(0, r.top + (window.pageYOffset || 0) - 200);
   }
   function anlar() {
-    var i; for (i = 2; i <= 3; i++) el('an' + i).className = i <= anSayi ? 'an' : 'gizli';
-    el('an1b').className = anSayi > 1 ? 'anb' : 'gizli'; el('ekle').className = anSayi < 3 ? 'ikinci' : 'gizli'; el('cikar').className = anSayi > 1 ? 'ikinci' : 'gizli';
+    var i; for (i = 2; i <= EN; i++) el('an' + i).className = i <= anSayi ? 'an' : 'gizli';
+    el('an1b').className = anSayi > 1 ? 'anb' : 'gizli'; el('ekle').className = anSayi < EN ? 'ikinci' : 'gizli'; el('cikar').className = anSayi > 1 ? 'ikinci' : 'gizli';
   }
   function ara() {
     if (!B) return;
@@ -233,12 +233,12 @@
     var t = e.target; while (t && t.nodeName !== 'A') t = t.parentNode;
     var y = t && t.getAttribute('href'); if (y && y.charAt(0) === '#') { e.preventDefault(); ac(y.slice(1)); }
   });
-  var ALAN = ['dk', 'h', 'a', 'o1', 'ox', 'o2', 'tol', 'rh', 'ra', 'kay', 'dk_2', 'h_2', 'a_2', 'o1_2', 'ox_2', 'o2_2', 'dk_3', 'h_3', 'a_3', 'o1_3', 'ox_3', 'o2_3'];
+  var ALAN = ['dk', 'h', 'a', 'o1', 'ox', 'o2', 'tol', 'rh', 'ra', 'kay', 'dk_2', 'h_2', 'a_2', 'o1_2', 'ox_2', 'o2_2', 'dk_3', 'h_3', 'a_3', 'o1_3', 'ox_3', 'o2_3', 'dk_4', 'h_4', 'a_4', 'o1_4', 'ox_4', 'o2_4'];
   function sakla() { try { var o = {}, i; for (i = 0; i < ALAN.length; i++) o[ALAN[i]] = el(ALAN[i]).value; o.anSayi = anSayi; sessionStorage.setItem('arama', JSON.stringify(o)); } catch (e) {} }
-  try { var es = JSON.parse(sessionStorage.getItem('arama') || '{}'), z; if (es.anSayi === 2 || es.anSayi === 3) anSayi = es.anSayi; for (z in es) if (ALAN.indexOf(z) >= 0) el(z).value = es[z]; } catch (e) {}
+  try { var es = JSON.parse(sessionStorage.getItem('arama') || '{}'), z; if (es.anSayi > 1 && es.anSayi <= EN) anSayi = es.anSayi; for (z in es) if (ALAN.indexOf(z) >= 0) el(z).value = es[z]; } catch (e) {}
   el('form').addEventListener('submit', function (e) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); kaydir = true; ara(); });
   el('form').addEventListener('change', sakla);
-  el('ekle').addEventListener('click', function () { if (anSayi < 3) { anSayi++; yeniAn(); } anlar(); sakla(); el('o1_' + anSayi).focus(); });
+  el('ekle').addEventListener('click', function () { if (anSayi < EN) { anSayi++; yeniAn(); } anlar(); sakla(); el('o1_' + anSayi).focus(); });
   el('cikar').addEventListener('click', function () { if (anSayi > 1) anSayi--; anlar(); sakla(); });
   anlar(); baglan();
   el('ac').addEventListener('click', function () { macGit(sayi('no')); });
