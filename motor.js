@@ -110,7 +110,7 @@
     }
     return r;
   }
-  function bosSonuc() { return { taranan: 0, n: 0, s: [0, 0, 0], ust: 0, skor: {}, ilk: [] }; }
+  function bosSonuc() { return { taranan: 0, n: 0, s: [0, 0, 0], ust: 0, iy: 0, skor: {}, ilk: [] }; }
   function uyar(u, N, k, q, sk, L) {       // k. maç bu ana uyuyor mu
     var x, j;
     if (u[k] !== sk || (q.rh >= 0 && (u[N + k] >> 4) !== q.rh) || (q.ra >= 0 && (u[N + k] & 15) !== q.ra)) return false;
@@ -123,7 +123,7 @@
     for (k = 0; k < N; k++) { r[k] = (!eski || eski[k]) && uyar(u, N, k, q, sk, L); if (r[k]) n++; }
     r.sayi = n; return r;
   }
-  function tara(u, son, ilkNo, q, R, maske) {
+  function tara(u, son, ilkNo, q, R, maske, iy) {
     var N = son.length, sk = q.h * 16 + q.a, L = sinirlar(q), k, x, y, z, h, a;
     for (k = 0; k < N; k++) {
       if (maske && !maske[k]) continue;
@@ -136,6 +136,7 @@
       h = son[k] >> 4; a = son[k] & 15;
       R.n++; R.s[h > a ? 0 : h === a ? 1 : 2]++;
       if (h + a > 2) R.ust++;
+      if (iy && (iy[k] >> 4) + (iy[k] & 15) > q.h + q.a) R.iy++;   // aranan andan devreye kadar gol
       R.skor[h + '-' + a] = (R.skor[h + '-' + a] || 0) + 1;
       if (R.ilk.length < 20) R.ilk.push([ilkNo + k, x, y, z, h, a]);
     }
