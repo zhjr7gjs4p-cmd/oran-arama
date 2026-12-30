@@ -1,7 +1,7 @@
 /* Arayüz (ES5, eski iPhone Safari için: fetch, Promise, ok fonksiyonu vb. yok) */
 (function () {
   'use strict';
-  var M = window.Motor, B = null, onbellek = {}, sonDk = -1, sira = 0, macIstek = 0, kaydir = false;
+  var M = window.Motor, B = null, onbellek = {}, anSayi = 1, sira = 0, macIstek = 0, kaydir = false;
   function el(i) { return document.getElementById(i); }
   function kac(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function vir(x, b) { return x.toFixed(b).replace('.', ','); }
@@ -23,8 +23,8 @@
   function parca(yol, ok, hata) { if (onbellek[yol]) return ok(onbellek[yol]); al(yol, function (t) { var u; try { u = M.coz(t); } catch (e) { return hata(); } onbellek[yol] = u; ok(u); }, hata); }
 
   /* --- Arama --- */
-  function oku() {
-    var q = { dk: sayi('dk'), h: sayi('h'), a: sayi('a'), o: [sayi('o1'), sayi('ox'), sayi('o2')], tol: sayi('tol'), yuzde: el('tur').value === 'y', rh: +el('rh').value, ra: +el('ra').value }, i;
+  function an(ek) {
+    var q = { dk: sayi('dk' + ek), h: sayi('h' + ek), a: sayi('a' + ek), o: [sayi('o1' + ek), sayi('ox' + ek), sayi('o2' + ek)], tol: sayi('tol'), yuzde: el('tur').value === 'y', rh: +el('rh').value, ra: +el('ra').value }, i;
     if (q.dk === null || q.dk % 1 !== 0 || q.dk > 90) return 'Dakika 0 ile 90 arasında tam sayı olmalı.';
     if (q.h === null || q.a === null || q.h % 1 !== 0 || q.a % 1 !== 0 || q.h > 15 || q.a > 15) return 'Golleri 0 ile 15 arasında tam sayı yaz.';
     for (i = 0; i < 3; i++) {
@@ -38,28 +38,51 @@
     if (!(q.tol >= 0) || (q.yuzde && q.tol > 100)) return 'Toleransı 0 veya daha büyük bir sayı olarak yaz (yüzde ise en çok 100).';
     return q;
   }
+  function oku() {                          // 1-3 an; dakikaya göre sıralı döner. Kırmızı kart yalnız son anda aranır.
+    var L = [], i, q;
+    for (i = 1; i <= anSayi; i++) { q = an(i > 1 ? '_' + i : ''); if (typeof q === 'string') return (anSayi > 1 ? i + '. an: ' : '') + q; L.push(q); }
+    L.sort(function (x, y) { return x.dk - y.dk; });
+    for (i = 1; i < L.length; i++) {
+      if (L[i].dk === L[i - 1].dk) return 'Anların dakikaları birbirinden farklı olmalı.';
+      if (L[i].h < L[i - 1].h || L[i].a < L[i - 1].a) return L[i].yaz + '. dakikadaki gol sayısı, ' + L[i - 1].yaz + '. dakikadakinden az olamaz.';
+      L[i - 1].rh = L[i - 1].ra = -1;
+    }
+    return L;
+  }
+  function anlar() {
+    var i; for (i = 2; i <= 3; i++) el('an' + i).className = i <= anSayi ? 'an' : 'gizli';
+    el('an1b').className = anSayi > 1 ? 'anb' : 'gizli'; el('ekle').className = anSayi < 3 ? 'ikinci' : 'gizli'; el('cikar').className = anSayi > 1 ? 'ikinci' : 'gizli';
+    el('rh-e').innerHTML = 'Ev kırmızı kart' + (anSayi > 1 ? ' (son an)' : ''); el('ra-e').innerHTML = 'Dep. kırmızı kart' + (anSayi > 1 ? ' (son an)' : '');
+  }
   function ara() {
     if (!B) return;
-    var q = oku(), S = el('sonuc'), no = ++sira;
-    if (typeof q === 'string') { S.innerHTML = '<h2 class="hata">' + q + '</h2>'; return; }
+    var Q = oku(), S = el('sonuc'), no = ++sira;
+    if (typeof Q === 'string') { S.innerHTML = '<h2 class="hata">' + Q + '</h2>'; return; }
     sakla();
-    if (sonDk !== q.dk) { for (var k in onbellek) if (k.indexOf('data/dk/') === 0) delete onbellek[k]; sonDk = q.dk; }
+    var q = Q[Q.length - 1], huni = [], tut = {}, k, j;
+    for (j = 0; j < Q.length; j++) { huni.push(0); tut[dkAd(Q[j].dk)] = 1; }
+    for (k in onbellek) if (k.indexOf('data/dk/') === 0 && !tut[k.slice(0, 10)]) delete onbellek[k];
     var P = Math.ceil(B.n / B.parca), R = M.bosSonuc(), p = 0;
     el('git').disabled = true;
     function hata() { if (no !== sira) return; el('git').disabled = false; S.innerHTML = '<h2 class="hata">Veri indirilemedi.</h2><p>İnternetini kontrol edip tekrar dene.</p>'; }
     function adim() {
       if (no !== sira) return;
-      if (p === P) { el('git').disabled = false; adlariAl(R, function () { if (no !== sira) return; goster(q, R); if (kaydir) { kaydir = false; window.scrollTo(0, el('sonuc').getBoundingClientRect().top + (window.pageYOffset || 0) - el('serit').offsetHeight); } }, hata); return; }
+      if (p === P) { el('git').disabled = false; adlariAl(R, function () { if (no !== sira) return; goster(q, R, Q, huni); if (kaydir) { kaydir = false; window.scrollTo(0, el('sonuc').getBoundingClientRect().top + (window.pageYOffset || 0) - el('serit').offsetHeight); } }, hata); return; }
       if (P > 1 || !p) S.innerHTML = '<h2>Taranıyor… ' + bin(p * B.parca) + ' / ' + bin(B.n) + ' maç</h2>';
       parca('data/son/' + p + '.txt', function (s) {
-        parca('data/dk/' + (q.dk < 10 ? '0' : '') + q.dk + '-' + p + '.txt', function (u) {
-          if (no !== sira) return;
-          M.tara(u, s, p * B.parca + 1, q, R); p++; setTimeout(adim, 0);
-        }, hata);
+        (function sonraki(j, maske) {
+          parca(dkAd(Q[j].dk) + '-' + p + '.txt', function (u) {
+            if (no !== sira) return;
+            if (Q.length > 1) { maske = M.ele(u, s.length, Q[j], maske); huni[j] += maske.sayi; }
+            if (j + 1 < Q.length) return sonraki(j + 1, maske);
+            M.tara(u, s, p * B.parca + 1, q, R, maske); p++; setTimeout(adim, 0);
+          }, hata);
+        })(0, null);
       }, hata);
     }
     adim();
   }
+  function dkAd(t) { return 'data/dk/' + (t < 10 ? '0' : '') + t; }   // hep 10 karakter
   /* Gerçek biçimde takım adları ayrı dosyada: yalnız listelenen maçlarınki indirilir */
   function adlariAl(R, ok, hata) {
     var i, p, L = [], g = {};
@@ -74,9 +97,10 @@
     var g = M.wilson(k, n), p = k / n;
     return '<div class="cub"><div class="y"><span>' + ad + '</span><b>' + yuz(p) + '</b></div><div class="yol"><div class="dol ' + (sinif || '') + '" style="width:' + (p * 100) + '%"></div><div class="ara" style="left:' + (g[0] * 100) + '%;width:' + Math.max(0.5, (g[1] - g[0]) * 100) + '%"></div></div><div class="not">' + bin(k) + ' maç · güven aralığı ' + yuz(g[0]) + ' – ' + yuz(g[1]) + '</div></div>';
   }
-  function goster(q, R) {
-    var h = '<h2>' + q.yaz + '. dakika' + (q.yaz !== q.dk ? ' (AiScore)' : '') + ', skor ' + q.h + '-' + q.a + '</h2><div class="buyuk" id="adet">' + bin(R.n) + '</div><p>eşleşen maç (taranan: ' + bin(R.taranan) + ' ' + uy() + 'maç)</p>' + (q.yaz !== q.dk ? '<p class="not">Kayıtlarda ' + q.dk + '. dakikaya bakıldı.</p>' : ''), i;
-    if (!R.n) { el('sonuc').innerHTML = h + '<p class="zayif">Bu ölçülere uyan maç yok. Toleransı büyüt ya da oranlardan birini boş bırak.</p>'; return; }
+  function goster(q, R, Q, huni) {
+    var cok = Q.length > 1, h = '<h2>' + q.yaz + '. dakika' + (q.yaz !== q.dk ? ' (AiScore)' : '') + ', skor ' + q.h + '-' + q.a + '</h2><div class="buyuk" id="adet">' + bin(R.n) + '</div><p>eşleşen maç (taranan: ' + bin(R.taranan) + ' ' + uy() + 'maç)</p>' + (q.yaz !== q.dk ? '<p class="not">Kayıtlarda ' + q.dk + '. dakikaya bakıldı.</p>' : ''), i;
+    if (cok) { h += '<table><tr><th>An</th><th>Skor</th><th class="sag">Buraya kadar uyan</th></tr>'; for (i = 0; i < Q.length; i++) h += '<tr><td>' + Q[i].yaz + '. dakika</td><td>' + Q[i].h + '-' + Q[i].a + '</td><td class="sag">' + bin(huni[i]) + ' maç</td></tr>'; h += '</table>'; }
+    if (!R.n) { el('sonuc').innerHTML = h + '<p class="zayif">Bu ölçülere uyan maç yok. Toleransı büyüt' + (cok ? ', bir anı kaldır' : '') + ' ya da oranlardan birini boş bırak.</p>'; return; }
     if (R.n < 100) h += '<p class="zayif">Eşleşen maç az. Yüzdeler şansa çok bağlı; güven aralığına bak.</p>';
     h += '<h2>Maç sonu nasıl bitti?</h2>' + cubuk('MS1 (ev kazandı)', R.s[0], R.n) + cubuk('X (berabere)', R.s[1], R.n) + cubuk('MS2 (deplasman kazandı)', R.s[2], R.n) + '<h2>Toplam gol</h2>' + cubuk('2.5 üst', R.ust, R.n, 'u');
     if (q.h + q.a > 2) h += '<p class="not">Girdiğin skorda zaten 3 veya daha çok gol var, bu yüzden 2.5 üst kesin.</p>';
@@ -85,7 +109,7 @@
     sk.sort(function (x, y) { return y[1] - x[1]; });
     h += '<h2>En sık maç sonu skorları</h2><table><tr><th>Skor</th><th class="sag">Maç</th><th class="sag">Yüzde</th></tr>';
     for (i = 0; i < sk.length && i < 5; i++) h += '<tr><td>' + sk[i][0] + '</td><td class="sag">' + bin(sk[i][1]) + '</td><td class="sag">' + yuz(sk[i][1] / R.n) + '</td></tr>';
-    h += '</table><h2>Eşleşen maçlardan ' + (R.n > 20 ? 'ilk 20’si' : 'tümü') + '</h2><table><tr><th>' + (uy() ? 'Uydurma maç' : 'Maç') + '</th><th class="sag">1 / X / 2</th><th class="sag">Son</th></tr>';
+    h += '</table><h2>Eşleşen maçlardan ' + (R.n > 20 ? 'ilk 20’si' : 'tümü') + '</h2><table><tr><th>' + (uy() ? 'Uydurma maç' : 'Maç') + '</th><th class="sag">1 / X / 2' + (cok ? '<br>' + q.yaz + '. dk' : '') + '</th><th class="sag">Son</th></tr>';
     for (i = 0; i < R.ilk.length; i++) { var m = R.ilk[i], t = m.ad; h += '<tr><td><a href="#mac-' + m[0] + '">' + kac(t[0]) + ' – ' + kac(t[1]) + '</a>' + (t[2] ? '<span class="not">' + kac(t[2].split('-').reverse().join('.')) + '</span>' : '') + '</td><td class="sag">' + oran(m[1]) + '<br>' + oran(m[2]) + '<br>' + oran(m[3]) + '</td><td class="sag">' + m[4] + '-' + m[5] + '</td></tr>'; }
     el('sonuc').innerHTML = h + '</table>';
   }
@@ -152,11 +176,14 @@
     var t = e.target; while (t && t.nodeName !== 'A') t = t.parentNode;
     var y = t && t.getAttribute('href'); if (y && y.charAt(0) === '#') { e.preventDefault(); ac(y.slice(1)); }
   });
-  var ALAN = ['dk', 'h', 'a', 'o1', 'ox', 'o2', 'tol', 'tur', 'rh', 'ra', 'kay'];
-  function sakla() { try { var o = {}, i; for (i = 0; i < ALAN.length; i++) o[ALAN[i]] = el(ALAN[i]).value; sessionStorage.setItem('arama', JSON.stringify(o)); } catch (e) {} }
-  try { var es = JSON.parse(sessionStorage.getItem('arama') || '{}'), z; for (z in es) if (ALAN.indexOf(z) >= 0) el(z).value = es[z]; } catch (e) {}
+  var ALAN = ['dk', 'h', 'a', 'o1', 'ox', 'o2', 'tol', 'tur', 'rh', 'ra', 'kay', 'dk_2', 'h_2', 'a_2', 'o1_2', 'ox_2', 'o2_2', 'dk_3', 'h_3', 'a_3', 'o1_3', 'ox_3', 'o2_3'];
+  function sakla() { try { var o = {}, i; for (i = 0; i < ALAN.length; i++) o[ALAN[i]] = el(ALAN[i]).value; o.anSayi = anSayi; sessionStorage.setItem('arama', JSON.stringify(o)); } catch (e) {} }
+  try { var es = JSON.parse(sessionStorage.getItem('arama') || '{}'), z; if (es.anSayi === 2 || es.anSayi === 3) anSayi = es.anSayi; for (z in es) if (ALAN.indexOf(z) >= 0) el(z).value = es[z]; } catch (e) {}
   el('form').addEventListener('submit', function (e) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); kaydir = true; ara(); });
   el('form').addEventListener('change', sakla);
+  el('ekle').addEventListener('click', function () { if (anSayi < 3) anSayi++; anlar(); sakla(); el('dk_' + anSayi).focus(); });
+  el('cikar').addEventListener('click', function () { if (anSayi > 1) anSayi--; anlar(); sakla(); });
+  anlar();
   el('ac').addEventListener('click', function () { macGit(sayi('no')); });
   el('rast').addEventListener('click', function () { if (B) macGit(1 + Math.floor(Math.random() * B.n)); });
   window.addEventListener('hashchange', yon);

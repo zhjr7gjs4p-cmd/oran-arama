@@ -28,6 +28,8 @@ input:focus,select:focus,button:focus,a:focus{outline:3px solid #ffb000;outline-
 button{-webkit-appearance:none;appearance:none;border:0;border-radius:8px;background:#0b5a37;color:#fff;font:700 18px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;min-height:50px;width:100%;padding:10px 14px;cursor:pointer}
 button.ikinci{background:#fff;color:#0b5a37;border:2px solid #0b5a37}
 button[disabled]{opacity:.55}
+.anb{font-weight:800;margin:4px 0 6px;font-size:18px}.an{border-top:2px solid #b9d6c4;padding-top:10px}
+#ekle,#cikar{font-size:16px;padding:8px 6px}
 .not{font-size:15px;color:#3c5447}
 .hata{color:#b3140e;font-weight:600}
 .buyuk{font-size:52px;line-height:1;font-weight:800;letter-spacing:-1.5px}
@@ -63,16 +65,32 @@ footer{background:#10241a;color:#d5eadd;margin-top:32px;padding:18px 0 28px;font
 
 <main id="ara">
 <form class="form" id="form" novalidate><div class="ic">
+<p id="an1b" class="gizli">1. an</p>
 <div class="sira"><div><label for="dk">Dakika</label><input id="dk" type="text" inputmode="numeric" value="60" autocomplete="off"></div>
 <div><label for="h">Ev gol</label><input id="h" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
 <div><label for="a">Dep. gol</label><input id="a" type="text" inputmode="numeric" value="0" autocomplete="off"></div></div>
 <div class="sira"><div><label for="o1">MS1 oranı</label><input id="o1" type="text" inputmode="decimal" value="1,35" autocomplete="off"></div>
 <div><label for="ox">X oranı</label><input id="ox" type="text" inputmode="decimal" value="" placeholder="boş" autocomplete="off"></div>
 <div><label for="o2">MS2 oranı</label><input id="o2" type="text" inputmode="decimal" value="" placeholder="boş" autocomplete="off"></div></div>
+<div id="an2" class="gizli"><p class="anb">2. an</p>
+<div class="sira"><div><label for="dk_2">Dakika</label><input id="dk_2" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="h_2">Ev gol</label><input id="h_2" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="a_2">Dep. gol</label><input id="a_2" type="text" inputmode="numeric" autocomplete="off"></div></div>
+<div class="sira"><div><label for="o1_2">MS1 oranı</label><input id="o1_2" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div>
+<div><label for="ox_2">X oranı</label><input id="ox_2" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div>
+<div><label for="o2_2">MS2 oranı</label><input id="o2_2" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div></div></div>
+<div id="an3" class="gizli"><p class="anb">3. an</p>
+<div class="sira"><div><label for="dk_3">Dakika</label><input id="dk_3" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="h_3">Ev gol</label><input id="h_3" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="a_3">Dep. gol</label><input id="a_3" type="text" inputmode="numeric" autocomplete="off"></div></div>
+<div class="sira"><div><label for="o1_3">MS1 oranı</label><input id="o1_3" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div>
+<div><label for="ox_3">X oranı</label><input id="ox_3" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div>
+<div><label for="o2_3">MS2 oranı</label><input id="o2_3" type="text" inputmode="decimal" placeholder="boş" autocomplete="off"></div></div></div>
+<div class="sira"><div><button type="button" class="ikinci" id="ekle">+ Bir an daha ekle</button></div><div><button type="button" class="gizli" id="cikar">Son anı kaldır</button></div></div>
 <div class="sira"><div><label for="tol">Tolerans (±)</label><input id="tol" type="text" inputmode="decimal" value="5" autocomplete="off"></div>
 <div><label for="tur">Tolerans türü</label><select id="tur"><option value="y">Yüzde (%)</option><option value="s">Oran puanı</option></select></div></div>
-<div class="sira"><div><label for="rh">Ev kırmızı kart</label><select id="rh"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div>
-<div><label for="ra">Dep. kırmızı kart</label><select id="ra"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div></div>
+<div class="sira"><div><label for="rh" id="rh-e">Ev kırmızı kart</label><select id="rh"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div>
+<div><label for="ra" id="ra-e">Dep. kırmızı kart</label><select id="ra"><option value="-1">Fark etmez</option><option>0</option><option>1</option><option>2</option></select></div></div>
 <div class="sira gizli" id="kay-s"><div><label for="kay">Dakikayı nereden okuyorsun?</label><select id="kay"><option value="a">AiScore oran geçmişi</option><option value="n">Normal maç dakikası</option></select></div></div>
 <button type="submit" id="git">Eşleşen maçları bul</button>
 <p class="not" style="margin:10px 0 0">Boş bıraktığın oran aramaya katılmaz. ±%5 demek, 2,00 oran için 1,90–2,10 arası demektir.</p>
@@ -89,5 +107,5 @@ footer{background:#10241a;color:#d5eadd;margin-top:32px;padding:18px 0 28px;font
 <main id="testler" class="gizli"><div class="ic" id="testic"></div></main>
 
 <footer><div class="ic"><p id="uyari2"></p><p id="kaynak" style="margin:0"></p><p style="margin:12px 0 0"><button type="button" class="ikinci" id="kilitle">Bu telefonda kilitle</button></p></div></footer></div>
-<script>window.KILIT_AYAR={tuz:'uqNXVR38oK8JeGMuK6+uIg==',tur:600000,surum:'fce3be09'}</script><script src="kilit.js?fce3be09"></script><script src="motor.js?fce3be09"></script><script src="app.js?fce3be09"></script>
+<script>window.KILIT_AYAR={tuz:'uqNXVR38oK8JeGMuK6+uIg==',tur:600000,surum:'e28146af'}</script><script src="kilit.js?e28146af"></script><script src="motor.js?e28146af"></script><script src="app.js?e28146af"></script>
 </body></html>

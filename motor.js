@@ -111,9 +111,22 @@
     return r;
   }
   function bosSonuc() { return { taranan: 0, n: 0, s: [0, 0, 0], ust: 0, skor: {}, ilk: [] }; }
-  function tara(u, son, ilkNo, q, R) {
+  function uyar(u, N, k, q, sk, L) {       // k. maç bu ana uyuyor mu
+    var x, j;
+    if (u[k] !== sk || (q.rh >= 0 && (u[N + k] >> 4) !== q.rh) || (q.ra >= 0 && (u[N + k] & 15) !== q.ra)) return false;
+    for (j = 0; j < 3; j++) { x = u[(2 + 2 * j) * N + k] + 256 * u[(3 + 2 * j) * N + k]; if (x < L[2 * j] || x > L[2 * j + 1]) return false; }
+    return true;
+  }
+  // Birden çok an: önceki anlara uymayan maçları eler. Dönen: [uygun mu, ...], sayi: kalan maç
+  function ele(u, N, q, eski) {
+    var sk = q.h * 16 + q.a, L = sinirlar(q), r = [], n = 0, k;
+    for (k = 0; k < N; k++) { r[k] = (!eski || eski[k]) && uyar(u, N, k, q, sk, L); if (r[k]) n++; }
+    r.sayi = n; return r;
+  }
+  function tara(u, son, ilkNo, q, R, maske) {
     var N = son.length, sk = q.h * 16 + q.a, L = sinirlar(q), k, x, y, z, h, a;
     for (k = 0; k < N; k++) {
+      if (maske && !maske[k]) continue;
       if (u[k] !== sk) continue;   // oran 0 = o dakikada oran yok; oran yazılan aramaya katılmaz
       if (q.rh >= 0 && (u[N + k] >> 4) !== q.rh) continue;
       if (q.ra >= 0 && (u[N + k] & 15) !== q.ra) continue;
@@ -143,6 +156,6 @@
     return [AD1[a] + ' ' + AD2[no % 5], AD1[b] + ' ' + AD2[(no * 3 + 1) % 5]];
   }
 
-  var M = { ADIM: ADIM, SON: SON, S: S, gucler: gucler, tablo: tablo, olasilik: olasilik, oranla: oranla, dokum: dokum, coz: coz, tara: tara, bosSonuc: bosSonuc, wilson: wilson, adlar: adlar };
+  var M = { ADIM: ADIM, SON: SON, S: S, gucler: gucler, tablo: tablo, olasilik: olasilik, oranla: oranla, dokum: dokum, coz: coz, tara: tara, ele: ele, bosSonuc: bosSonuc, wilson: wilson, adlar: adlar };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motor = M;
 })(typeof window !== 'undefined' ? window : globalThis);
