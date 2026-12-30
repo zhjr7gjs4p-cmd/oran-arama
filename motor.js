@@ -110,6 +110,13 @@
     }
     return r;
   }
+  /* Üç orandan (x100) kâr payı ayıklanmış şans. Üs yöntemi: q = (1/o)^k, toplam 1.
+     Pay sürprizlere daha çok biner; 14-28 Aralık sınavında orantılı bölmeden daha isabetli çıktı. */
+  function sans(o) {
+    var a = 0.2, b = 8, i, m, t; function f(j) { return Math.pow(100 / o[j], m); }
+    for (i = 0; i < 60; i++) { m = (a + b) / 2; t = f(0) + f(1) + f(2); if (t > 1) a = m; else b = m; }
+    return [f(0) / t, f(1) / t, f(2) / t];
+  }
   function bosSonuc() { return { taranan: 0, n: 0, s: [0, 0, 0], ust: 0, iy: 0, skor: {}, ilk: [] }; }
   function uyar(u, N, k, q, sk, L) {       // k. maç bu ana uyuyor mu
     var x, j;
@@ -157,6 +164,6 @@
     return [AD1[a] + ' ' + AD2[no % 5], AD1[b] + ' ' + AD2[(no * 3 + 1) % 5]];
   }
 
-  var M = { ADIM: ADIM, SON: SON, S: S, gucler: gucler, tablo: tablo, olasilik: olasilik, oranla: oranla, dokum: dokum, coz: coz, tara: tara, ele: ele, bosSonuc: bosSonuc, wilson: wilson, adlar: adlar };
+  var M = { ADIM: ADIM, SON: SON, S: S, gucler: gucler, tablo: tablo, olasilik: olasilik, oranla: oranla, dokum: dokum, coz: coz, tara: tara, ele: ele, bosSonuc: bosSonuc, sans: sans, wilson: wilson, adlar: adlar };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motor = M;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -157,7 +157,7 @@
     else if (o && q !== null && (k + 300 * q) / (n + 300) * o > 1 && g[0] > 1 / o) { bas = 'Geçmişte yüksek çıkmış, ama kâr kanıtı değil'; y.push('Denemelerimizde bu işaret kazandırmadı.'); }
     if (o && q !== null) {
       kayip = Math.round(100 * (1 - q * o));
-      y.push(kayip > 0 ? 'Bu oranda 100 TL’de beklenen kayıp yaklaşık ' + kayip + ' TL.' : 'Bu oran bet365’e göre fazla yüksek. Skoru ve oranı kontrol et, biri gecikmiş olabilir.');
+      y.push(q * o <= 1 && kayip < 1 ? 'Bu oranda 100 TL’de beklenen kayıp 1 TL’den az.' : kayip > 0 ? 'Bu oranda 100 TL’de beklenen kayıp yaklaşık ' + kayip + ' TL.' : 'Bu oran bet365’e göre fazla yüksek. Skoru ve oranı kontrol et, biri gecikmiş olabilir.');
     } else if (!o) y.push('Oynayacağın oranı yazarsan beklenen kaybı da gösterir.');
     else y.push('Beklenen kaybı görmek için yukarıya bet365’in üç oranını da yaz.');
     if (o >= 10) y.push('Dikkat: 10–30 arası oranlar denediğimiz maçlarda 100 TL’de yaklaşık 40 TL kaybettirdi.');
@@ -165,8 +165,7 @@
     return bas + '<span>' + y.join('<br>') + '</span>';
   }
   function kiyas(q, R, s, IDD) {
-    var t = 0, i, adil = null;
-    if (q.o[0] && q.o[1] && q.o[2]) { for (i = 0; i < 3; i++) t += 100 / q.o[i]; adil = 100 / q.o[s] / t; }
+    var adil = q.o[0] && q.o[1] && q.o[2] ? M.sans(q.o)[s] : null;
     el('kiyas').innerHTML = '<div class="sat"><span>Benzer maçlarda ' + SONUC[s] + '</span><b>' + tam(R.s[s] / R.n) + '</b></div><div class="sat"><span>bet365’e göre şansı</span><b id="adil">' + (adil === null ? '3 oranı yaz' : tam(adil)) + '</b></div><div class="sat"><label for="idd" style="margin:0;font-size:17px;font-weight:400">İddaa’daki ' + SONUC[s] + ' oranı</label><input id="idd" type="text" inputmode="decimal" autocomplete="off" placeholder="yaz"></div><div class="sat"><span>Zarar etmemek için gereken</span><b id="ger">–</b></div><div class="karar" id="karar"></div>';
     function yaz() { var v = sayi('idd'), ok = v > 1 && v <= 100; IDD[s] = el('idd').value; el('ger').innerHTML = ok ? tam(1 / v) : '–'; el('karar').innerHTML = karar(R.s[s], R.n, adil, ok ? v : 0); }
     el('idd').value = IDD[s]; el('idd').oninput = yaz; yaz();
